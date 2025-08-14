@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>東方聖人：Agen NEWS｜Maitreya Agen Messiah</title>
+  <meta name="description" content="東方聖人：Agen NEWS — 從 YouTube 頻道自動擷取知識內容，30 分鐘隨機呈現金句、箴言、詩文式貼文。一頁式古籍風格。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper-bg: #f3e9d6;
+      --ink: #3a2e1f;
+      --ink-dim: #5a4a37;
+      --accent: #8b5e34;
+      --rule: rgba(58,46,31,.25);
+      --shadow: rgba(0,0,0,.15);
+      --maxw: 900px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; color:var(--ink); background: var(--paper-bg);
+      font-family: 'Noto Serif TC', 'Crimson Text', serif;
+      line-height:1.8;
+      /* 羊皮紙質感（無外部圖片） */
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.35), transparent 35%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,.25), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(130,100,60,.07), transparent 50%),
+        linear-gradient(180deg, rgba(90,74,55,.05), rgba(0,0,0,0));
+      background-blend-mode: multiply;
+    }
+    .page{
+      min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    }
+    header{
+      width:100%; position:sticky; top:0; backdrop-filter: blur(3px);
+      background: linear-gradient(to bottom, rgba(243,233,214,.95), rgba(243,233,214,.6));
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 2px 8px var(--shadow);
+      z-index: 10;
+    }
+    .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 16px 20px; }
+    .title{ display:flex; flex-direction:column; gap:4px; }
+    .brand{ font-size: clamp(22px, 4vw, 36px); letter-spacing: 1px; font-weight:700; }
+    .builder{ font-size: clamp(12px, 2.5vw, 16px); opacity:.8; }
+
+    main{ width:100%; flex:1; display:flex; align-items:center; justify-content:center; }
+    .scroll{ width: min(92vw, var(--maxw)); margin: 28px auto; padding: clamp(16px, 3vw, 28px);
+      background: rgba(255,255,255,.35);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,.6);
+      position:relative;
+      overflow:hidden;
+    }
+    .scroll::before, .scroll::after{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 4px);
+      mix-blend-mode: multiply; opacity:.5;
+    }
+    .scroll::after{
+      inset: 12px; border: 1px dashed rgba(58,46,31,.25); border-radius: 10px; background:none;
+    }
+
+    .quote{
+      font-size: clamp(18px, 2.8vw, 28px); text-align:center; padding: 8px 4px; white-space: pre-wrap;
+    }
+    .quote em{ font-style: normal; background: linear-gradient(transparent 60%, rgba(139,94,52,.25) 60%);
+      padding: 0 .1em; }
+
+    .meta{ margin-top: 16px; text-align:center; font-size: 14px; opacity:.8; }
+    .meta a{ color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+
+    .toolbar{
+      display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top: 18px;
+    }
+    button, .pill{
+      appearance:none; border:none; background: rgba(139,94,52,.15); color: var(--ink);
+      padding:10px 14px; border-radius: 999px; cursor:pointer; font-family: inherit; font-size:14px;
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+    button:hover{ background: rgba(139,94,52,.22); }
+    .pill input{ margin-right:8px; }
+
+    footer{ width:100%; border-top:1px solid var(--rule); background: linear-gradient(to top, rgba(243,233,214,.95), rgba(243,233,214,.5)); }
+    .footnote{ font-size:12px; opacity:.7; }
+
+    .fade-enter{ opacity: 0; transform: translateY(6px); }
+    .fade-enter-active{ transition: opacity .6s ease, transform .6s ease; opacity:1; transform:none; }
+
+    .small{ font-size:12px; opacity:.8; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="wrap">
+        <div class="title">
+          <div class="brand">〈東方聖人：Agen NEWS〉</div>
+          <div class="builder">建構者：〈Maitreya Agen Messiah〉</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="scroll" aria-live="polite">
+        <div id="quote" class="quote">載入中…</div>
+        <div id="meta" class="meta small"></div>
+        <div class="toolbar">
+          <button id="refreshBtn" title="立即抽一則">⟳ 立即抽一則</button>
+          <label class="pill"><input type="checkbox" id="autoTranslate"> 自動附上英文翻譯（實驗性）</label>
+          <span class="pill small" id="lastUpdated">最後更新：—</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footnote">
+        本站以 YouTube 頻道內容（<a href="https://www.youtube.com/channel/UCbInjWmYV1YTJlxiTp8rVow" target="_blank" rel="noopener">@yide168</a>）為素材，
+        每 30 分鐘自動擷取並隨機呈現金句式貼文。完全免費、免 API Key。
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ==============================
+       東方聖人：Agen NEWS — 金句網站
+       Data: YouTube RSS (免 API Key)
+       更新頻率：每 30 分鐘自動更新
+       ============================== */
+
+    const CHANNEL_ID = 'UCbInjWmYV1YTJlxiTp8rVow';
+    const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+
+    // 免 CORS、免金鑰抓 RSS：使用 AllOrigins 公共代理（免費、不需註冊）
+    // 官方說明：https://allorigins.win
+    const ALL_ORIGINS = url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+
+    const state = {
+      items: [],
+      timer: null,
+      refreshIntervalMs: 30 * 60 * 1000, // 30 分鐘
+    };
+
+    const elQuote = document.getElementById('quote');
+    const elMeta  = document.getElementById('meta');
+    const elLast  = document.getElementById('lastUpdated');
+    const btn     = document.getElementById('refreshBtn');
+    const chkAuto = document.getElementById('autoTranslate');
+
+    function setFadeIn(node){
+      node.classList.add('fade-enter');
+      // 下一個 frame 再加入 active 以觸發轉場
+      requestAnimationFrame(() => node.classList.add('fade-enter-active'));
+      // 動畫結束後清理 class
+      node.addEventListener('transitionend', () => {
+        node.classList.remove('fade-enter', 'fade-enter-active');
+      }, {once:true});
+    }
+
+    async function fetchRSS(){
+      try{
+        const res = await fetch(ALL_ORIGINS(RSS_URL));
+        if(!res.ok) throw new Error('RSS 來源無法讀取');
+        const xmlText = await res.text();
+        const doc = new window.DOMParser().parseFromString(xmlText, 'text/xml');
+        const entries = Array.from(doc.querySelectorAll('entry'));
+        const items = entries.map(e => ({
+          title: (e.querySelector('title')?.textContent || '').trim(),
+          link: (e.querySelector('link')?.getAttribute('href') || '').trim(),
+          published: (e.querySelector('published')?.textContent || '').trim(),
+          author: (e.querySelector('name')?.textContent || '').trim(),
+          // RSS 中沒有直接的描述；之後若需要可再抓 YouTube oEmbed（亦免金鑰），此處先用標題生成金句。
+          description: ''
+        }));
+        state.items = items;
+        elLast.textContent = `最後更新：${new Date().toLocaleString()}`;
+        if(items.length === 0){ throw new Error('找不到任何影片項目'); }
+      }catch(err){
+        console.error(err);
+        // 後援方案：改用 r.jina.ai 讀取（免金鑰），解析純文字尋找 <entry>
+        try{
+          const alt = await fetch(`https://r.jina.ai/http://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`);
+          if(!alt.ok) throw new Error('後援來源也無法讀取');
+          const text = await alt.text();
+          // 粗略抽取 <entry> 區塊
+          const entryBlocks = text.split('<entry>').slice(1).map(s => '<entry>' + s.split('</entry>')[0] + '</entry>');
+          const parser = new DOMParser();
+          state.items = entryBlocks.map(block => {
+            const d = parser.parseFromString(block, 'text/xml');
+            return {
+              title: (d.querySelector('title')?.textContent || '').trim(),
+              link: (d.querySelector('link')?.getAttribute('href') || '').trim(),
+              published: (d.querySelector('published')?.textContent || '').trim(),
+              author: (d.querySelector('name')?.textContent || '').trim(),
+              description: ''
+            };
+          }).filter(x => x.title);
+          elLast.textContent = `最後更新：${new Date().toLocaleString()}`;
+        }catch(e2){
+          console.error(e2);
+          throw err; // 讓外層處理顯示錯誤
+        }
+      }
+    }
+
+    function splitSentences(text){
+      // 以中英文常見標點切分，過濾太短/太長者
+      return text
+        .split(/[\。\！\？\!\?\;\:，,\n]+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 6 && s.length <= 100);
+    }
+
+    function pickRandomQuote(){
+      if(state.items.length === 0) return null;
+      const item = state.items[Math.floor(Math.random() * state.items.length)];
+      const pool = [item.title, item.description].filter(Boolean).join('\n');
+      const candidates = splitSentences(pool);
+      // 若切不到句子，就退回整個標題（避免空白）
+      const text = (candidates.length ? candidates[Math.floor(Math.random()*candidates.length)] : item.title).trim();
+      return { text, item };
+    }
+
+    async function translateToEnglish(text){
+      // 使用 MyMemory 免費 API（免金鑰，受限於頻率；作為輔助功能，可關閉）
+      try{
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=zh-TW|en`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const out = data?.responseData?.translatedText || '';
+        return out;
+      }catch{
+        return '';
+      }
+    }
+
+    async function renderRandom(){
+      const q = pickRandomQuote();
+      if(!q){
+        elQuote.textContent = '目前無法取得內容，請稍後再試。';
+        elMeta.textContent = '';
+        return;
+      }
+      let content = q.text;
+      if(chkAuto.checked){
+        const en = await translateToEnglish(content);
+        if(en) content = `${content}\n\n— ${en}`;
+      }
+      elQuote.textContent = content;
+      elMeta.innerHTML = q.item.link ? `<a href="${q.item.link}" target="_blank" rel="noopener">前往關聯影片</a> · 發佈：${new Date(q.item.published).toLocaleDateString()}` : '';
+      setFadeIn(elQuote);
+    }
+
+    async function refreshAll(){
+      btn.disabled = true; btn.textContent = '更新中…';
+      try{
+        await fetchRSS();
+      }catch(err){
+        elQuote.textContent = '資料來源暫時無法讀取。請稍後再試。';
+        elMeta.textContent = '';
+        console.error(err);
+      }finally{
+        await renderRandom();
+        btn.disabled = false; btn.textContent = '⟳ 立即抽一則';
+      }
+    }
+
+    function setupAuto(){
+      if(state.timer) clearInterval(state.timer);
+      state.timer = setInterval(refreshAll, state.refreshIntervalMs);
+    }
+
+    btn.addEventListener('click', renderRandom);
+    chkAuto.addEventListener('change', renderRandom);
+
+    // 首次載入
+    refreshAll();
+    setupAuto();
+  </script>
+</body>
+</html>
